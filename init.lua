@@ -96,6 +96,8 @@ require("fzf-lua").setup({
 
 vim.keymap.set('n', '<leader><leader>', '<cmd>FzfLua files<cr>', { desc = 'Find files' })
 vim.keymap.set('n', '<leader>/', '<cmd>FzfLua live_grep<cr>', { desc = 'Find live grep' })
+vim.keymap.set('n', '<leader>s', '<cmd>FzfLua lsp_document_symbols<cr>', { desc = 'Document symbols' })
+vim.keymap.set('n', '<leader>S', '<cmd>FzfLua lsp_live_workspace_symbols<cr>', { desc = 'Live workspace symbols' })
 
 -- TreeSitter
 vim.cmd('syntax on')

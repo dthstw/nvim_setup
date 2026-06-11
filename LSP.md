@@ -30,6 +30,8 @@ The leader key is `Space`.
 | --- | --- |
 | `gd` | Go to definition |
 | `gr` | Find references with FzfLua |
+| `<leader>s` | Document symbols |
+| `<leader>S` | Live workspace symbols |
 | `K` | Show hover documentation |
 | `<leader>rn` | Rename symbol |
 | `<leader>ca` | Show code actions |
