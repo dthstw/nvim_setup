@@ -171,7 +171,7 @@ require("leetcode").setup({
 	description = { position = "left", width = "40%" },
 	keys = { toggle = { "q" }, confirm = { "<CR>" } },
 })
--- LeetCode hotkeys (все через <leader>l...)
+
 vim.keymap.set('n', '<leader>lm', '<cmd>Leet menu<cr>', { desc = 'LC: menu' })
 vim.keymap.set('n', '<leader>ll', '<cmd>Leet list<cr>', { desc = 'LC: list problems' })
 vim.keymap.set('n', '<leader>ld', '<cmd>Leet desc<cr>', { desc = 'LC: toggle description' })
@@ -192,7 +192,7 @@ require("codediff").setup({})
 
 -- Markdown
 require('render-markdown').setup({})
--- Настройка Alpha (Стартовый экран)
+
 local status_ok, alpha = pcall(require, "alpha")
 if status_ok then
 	local dashboard = require("alpha.themes.dashboard")
@@ -205,8 +205,7 @@ if status_ok then
 	end
 
 	local function footer()
-		-- Тут я убрал зависимость от packer_plugins, чтобы не было ошибки,
-		-- и заменил на простой текст версии
+		
 		local datetime = os.date(" %d-%m-%Y   %H:%M:%S")
 		local version = vim.version()
 		local nvim_version_info = "   v" .. version.major .. "." .. version.minor .. "." .. version.patch
@@ -265,7 +264,7 @@ if status_ok then
 	dashboard.section.header.val = logo
 	dashboard.section.header.opts.hl = pick_color()
 
-	-- Важно: тут я заменил "Leader" на "leader", чтобы горячие клавиши точно подхватили твой Пробел
+	
 	dashboard.section.buttons.val = {
 		dashboard.button("<leader>ff", "  File Explorer", "<cmd>FzfLua files<cr>"),
 		dashboard.button("<leader>fo", "  Find File", "<cmd>FzfLua files<cr>"),
