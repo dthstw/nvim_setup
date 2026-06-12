@@ -115,6 +115,23 @@ vim.keymap.set('n', '<leader><leader>', '<cmd>FzfLua files<cr>', { desc = 'Find 
 vim.keymap.set('n', '<leader>/', '<cmd>FzfLua live_grep<cr>', { desc = 'Find live grep' })
 vim.keymap.set('n', '<leader>s', '<cmd>FzfLua lsp_document_symbols<cr>', { desc = 'Document symbols' })
 vim.keymap.set('n', '<leader>S', '<cmd>FzfLua lsp_live_workspace_symbols<cr>', { desc = 'Live workspace symbols' })
+vim.keymap.set('n', '<leader>tf', '<cmd>lcd %:p:h | terminal<cr>', { desc = 'Terminal in file directory' })
+vim.keymap.set('n', '<leader>cr', function()
+	local root = vim.fn.systemlist('git rev-parse --show-toplevel')[1]
+	if vim.v.shell_error ~= 0 or root == '' then
+		vim.notify('Not inside a git repository', vim.log.levels.ERROR)
+		return
+	end
+
+	vim.cmd('cd ' .. vim.fn.fnameescape(root))
+	vim.notify('cwd: ' .. root)
+end, { desc = 'Change cwd to repo root' })
+vim.keymap.set('n', '<leader>cf', '<cmd>cd %:p:h<cr><cmd>pwd<cr>', { desc = 'Change cwd to file directory' })
+vim.keymap.set('n', '<leader>yr', function()
+	local path = vim.fn.expand('%:.')
+	vim.fn.setreg('+', path)
+	vim.notify('copied: ' .. path)
+end, { desc = 'Copy relative file path' })
 
 -- TreeSitter
 vim.cmd('syntax on')
